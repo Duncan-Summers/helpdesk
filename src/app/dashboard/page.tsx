@@ -24,7 +24,7 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-sm text-slate-600">Operational view of active tickets</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Operational view of active tickets</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
@@ -44,9 +44,9 @@ export default async function DashboardPage() {
 
 function StatCard({ label, value, tone }: { label: string; value: number; tone?: 'danger' }) {
   return (
-    <div className={`rounded-lg border bg-white p-4 shadow-sm ${tone === 'danger' && value > 0 ? 'border-red-300' : ''}`}>
-      <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={`mt-1 text-3xl font-semibold ${tone === 'danger' && value > 0 ? 'text-red-600' : ''}`}>{value}</div>
+    <div className={`rounded-lg border bg-white p-4 shadow-sm dark:bg-slate-800 ${tone === 'danger' && value > 0 ? 'border-red-300 dark:border-red-700' : 'border-slate-200 dark:border-slate-700'}`}>
+      <div className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</div>
+      <div className={`mt-1 text-3xl font-semibold ${tone === 'danger' && value > 0 ? 'text-red-600 dark:text-red-400' : ''}`}>{value}</div>
     </div>
   );
 }
@@ -55,9 +55,9 @@ function Section({ title, tickets, empty }: { title: string; tickets: any[]; emp
   return (
     <section>
       <h2 className="mb-2 text-lg font-medium">{title}</h2>
-      <div className="overflow-hidden rounded-lg border bg-white">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
         {tickets.length === 0
-          ? <div className="px-4 py-6 text-sm text-slate-500">{empty ?? 'None'}</div>
+          ? <div className="px-4 py-6 text-sm text-slate-500 dark:text-slate-400">{empty ?? 'None'}</div>
           : tickets.map(t => <TicketRow key={t.id} ticket={t} />)}
       </div>
     </section>

@@ -4,7 +4,7 @@ import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { setDevRole } from '@/actions/devRole';
 
-const ROLES: Array<{ value: string; label: string }> = [
+const ROLES = [
   { value: 'admin',     label: 'Admin' },
   { value: 'agent',     label: 'Agent' },
   { value: 'requester', label: 'Requester' },
@@ -24,14 +24,10 @@ export function RoleSwitcher({ currentRole }: { currentRole: string }) {
   }
 
   return (
-    <label className="flex items-center gap-2 text-xs text-slate-500">
+    <label className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
       <span>dev role:</span>
-      <select
-        defaultValue={currentRole}
-        onChange={onChange}
-        disabled={isPending}
-        className="rounded border border-slate-300 bg-white px-2 py-1 text-xs"
-      >
+      <select defaultValue={currentRole} onChange={onChange} disabled={isPending}
+        className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">
         {ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
       </select>
     </label>

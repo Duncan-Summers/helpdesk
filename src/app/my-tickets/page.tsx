@@ -17,7 +17,7 @@ export default async function MyTicketsPage() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-semibold">My tickets</h1>
-          <p className="text-sm text-slate-600">Tickets you've submitted to IT</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Tickets you've submitted to IT</p>
         </div>
         <Link href="/tickets/new" className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700">
           New ticket
@@ -26,18 +26,18 @@ export default async function MyTicketsPage() {
 
       <section>
         <h2 className="mb-2 text-lg font-medium">Active ({active.length})</h2>
-        <div className="overflow-hidden rounded-lg border bg-white">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
           {active.length === 0
-            ? <div className="px-4 py-6 text-sm text-slate-500">No active tickets. If you need help, submit a new one.</div>
+            ? <div className="px-4 py-6 text-sm text-slate-500 dark:text-slate-400">No active tickets. If you need help, submit a new one.</div>
             : active.map(t => <TicketRow key={t.id} ticket={t} />)}
         </div>
       </section>
 
       <section>
         <h2 className="mb-2 text-lg font-medium">Resolved / Closed ({done.length})</h2>
-        <div className="overflow-hidden rounded-lg border bg-white">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
           {done.length === 0
-            ? <div className="px-4 py-6 text-sm text-slate-500">None.</div>
+            ? <div className="px-4 py-6 text-sm text-slate-500 dark:text-slate-400">None.</div>
             : done.map(t => <TicketRow key={t.id} ticket={t} />)}
         </div>
       </section>
